@@ -101,6 +101,7 @@ td.ev{color:var(--lulo);font-weight:600;font-size:14px}
 .wc b{display:inline-grid;place-items:center;min-width:46px;height:36px;border:2px solid #2A1240;border-radius:10px;color:#2A1240;font-size:17px}
 .files{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .file{display:flex;gap:14px;align-items:flex-start}
+.dl{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}.btn-dl{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2.5px solid #2A1240;border-radius:999px;background:#2A1240;color:#FFFFFF;font-weight:800;text-decoration:none;box-shadow:3px 3px 0 #E8590C}.btn-dl:hover{background:#FFC93C;color:#2A1240}.btn-dl:focus-visible{outline:3px solid #B8400A;outline-offset:3px}
 .file .ext{flex:none;width:52px;height:60px;border:2.5px solid var(--edge);border-radius:8px 18px 8px 8px;display:grid;place-items:center;font-weight:800;font-size:13px;background:var(--sun);color:#2A1240}
 .file p{margin:0;font-size:14.5px;color:var(--muted)}
 .file code{font-size:13px;overflow-wrap:anywhere}
@@ -316,7 +317,7 @@ table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-
   <div class="wrap">
     <p class="kicker">Entregables</p>
     <h2>Todo el proyecto, en un paquete</h2>
-    <p>Estos documentos acompañan el portafolio en el paquete de entrega del curso. El prototipo de pantallas se puede <a href="prototipo.html" target="_blank" rel="noopener">probar aquí</a> y también está en <a href="https://www.figma.com/design/o40uLSPtgeoBYTDJKHzy6s/NOSE---Prototipo-1?node-id=0-1&amp;p=f" rel="noopener">Figma</a>.</p>
+    <p>Abre o descarga cada documento con un clic. El prototipo de pantallas se puede <a href="prototipo.html" target="_blank" rel="noopener">probar aquí</a> y también está en <a href="https://www.figma.com/design/o40uLSPtgeoBYTDJKHzy6s/NOSE---Prototipo-1?node-id=0-1&amp;p=f" rel="noopener">Figma</a>.</p>
     <div class="files" id="files"></div>
   </div>
 </section>
@@ -366,11 +367,11 @@ document.getElementById('met').innerHTML=[
 ['Activation Rate','Personas que completan su primera decisión.'],['Decision Completion','Sesiones que llegan a aceptar o cambiar.'],['Veto Rate','Recomendaciones descartadas sobre mostradas.'],['Time to Value','Tiempo hasta la primera recomendación útil.']
 ].map(([t,d],i)=>`<div class="box${i%2?'':' sun'}"><h3>${t}</h3><p>${d}</p></div>`).join('');
 document.getElementById('files').innerHTML=[
-['PDF','Informe técnico IMRyD','Evaluación del diseño del MVP: método, resultados, discusión y referencias APA.','NOSE_Informe_tecnico_IMRyD.pdf'],
-['PDF','Documento integral DCIU','Estrategia, content model, Voice & Tone Chart, guía de estilo, gobernanza y anexos.','NOSE_Documento_integral_DCIU.pdf'],
-['PPTX','Presentación final','15 diapositivas con guion en las notas: problema, método, solución, impacto y límites.','NOSE_Presentacion_final_DCIU.pptx'],
-['XLSX','Respuestas de la encuesta','Datos originales de las 20 respuestas usados en el informe.','NOSE_Encuesta_respuestas.xlsx']
-].map(([e,t,d,f])=>`<div class="box file"><span class="ext">${e}</span><div><h3>${t}</h3><p>${d}</p><code>${f}</code></div></div>`).join('');
+['PDF','Informe técnico IMRyD','Evaluación del diseño del MVP: método, resultados, discusión y referencias APA.',[['Abrir PDF','NOSE_Informe_tecnico_IMRyD.pdf',0]]],
+['PDF','Documento integral DCIU','Estrategia, content model, Voice & Tone Chart, guía de estilo, gobernanza y anexos.',[['Abrir PDF','NOSE_Documento_integral_DCIU.pdf',0]]],
+['PPTX','Presentación final','15 diapositivas con guion en las notas: problema, método, solución, impacto y límites.',[['Ver en PDF','NOSE_Presentacion_final_DCIU_vista.pdf',0],['Descargar PPTX','NOSE_Presentacion_final_DCIU.pptx',1]]],
+['XLSX','Respuestas de la encuesta','Datos originales de las 20 respuestas usados en el informe.',[['Descargar Excel','NOSE_Encuesta_respuestas.xlsx',1]]]
+].map(([e,t,d,ls])=>`<div class="box file"><span class="ext">${e}</span><div><h3>${t}</h3><p>${d}</p><p class="dl">${ls.map(([l,f,dw])=>`<a class="btn-dl" href="entregables/${f}" ${dw?'download':'target="_blank" rel="noopener"'}>${l}</a>`).join('')}</p></div></div>`).join('');
 }
 </script>
 </body>
